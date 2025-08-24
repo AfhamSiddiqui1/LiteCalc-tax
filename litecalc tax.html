@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Calculator - Estimate Your Taxes Accurately | Free Tool</title>
+  <meta name="description"
+    content="Free online tax calculator to estimate income, paycheck, property, or lottery taxes. Supports federal, state, payroll, and bonus tax calculations with current tax brackets and rates.">
+  <meta name="keywords"
+    content="tax calculator, lottery tax calculator, bonus tax calculator, income tax calculator, property tax calculator, salary after tax calculator, federal income tax calculator, federal tax calculator, h and r block tax calculator, hr block tax calculator, paycheck tax calculator, state tax calculator, irs tax calculator, payroll tax calculator, free tax calculator, land transfer tax calculator">
+  <link rel="stylesheet" href="dist/output.css">
+
+  <script>
+
+    module.exports = {
+      content: ["./src/**/*.{html,js}", "./*.{html,js}"],
+      theme: {
+        extend: {},
+      },
+      plugins: [],
+    };
+
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+  <style>
+    :where([class^="ri-"])::before {
+      content: "\f3c2";
+    }
+
+    @media (min-width: 769px) {
+
+      html,
+      body {
+        font-size: 15px;
+      }
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #EBF4FF 0%, #DBEAFE 50%, #FFFFFF 100%);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-link {
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #2563EB;
+      transform: translateY(-2px);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease-in-out;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .accordion-content.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .floating-icon {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .step-card {
+      transition: all 0.3s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .step-card:nth-child(1) {
+      background-color: #DBEAFE;
+      /* bg-blue-100 */
+      border: 1px solid #BFDBFE;
+      /* border-blue-200 */
+    }
+
+    .step-card:nth-child(1):hover {
+      background-color: #BFDBFE;
+      /* hover:bg-blue-200 */
+    }
+
+    .step-card:nth-child(2) {
+      background-color: #DCFCE7;
+      /* bg-green-100 */
+      border: 1px solid #BBF7D0;
+      /* border-green-200 */
+    }
+
+    .step-card:nth-child(2):hover {
+      background-color: #BBF7D0;
+      /* hover:bg-green-200 */
+    }
+
+    .step-card:nth-child(3) {
+      background-color: #F3E8FF;
+      /* bg-purple-100 */
+      border: 1px solid #E9D5FF;
+      /* border-purple-200 */
+    }
+
+    .step-card:nth-child(3):hover {
+      background-color: #E9D5FF;
+      /* hover:bg-purple-200 */
+    }
+
+    .step-card:nth-child(4) {
+      background-color: #FFEDD5;
+      /* bg-orange-100 */
+      border: 1px solid #FED7AA;
+      /* border-orange-200 */
+    }
+
+    .step-card:nth-child(4):hover {
+      background-color: #FED7AA;
+      /* hover:bg-orange-200 */
+    }
+
+    .tax-result-card {
+      background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+      border: 2px solid #BAE6FD;
+    }
+
+    .custom-checkbox {
+      appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid #D1D5DB;
+      border-radius: 0.25rem;
+      background: white;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .custom-checkbox:checked {
+      background: #2563EB;
+      border-color: #2563EB;
+    }
+
+    .custom-checkbox:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .custom-radio {
+      appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid #D1D5DB;
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .custom-radio:checked {
+      border-color: #2563EB;
+    }
+
+    .custom-radio:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 0.5rem;
+      height: 0.5rem;
+      background: #2563EB;
+      border-radius: 50%;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #tax-form input[type="number"],
+    #tax-form input[type="text"] {
+      min-height: 2.75rem;
+      /* ~44px */
+      padding: 0.625rem 1rem;
+      /* increase inner padding */
+      margin: 0.5rem 0;
+      /* add outer gap from surroundings */
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 4rem;
+      }
+
+      .step-card {
+        padding: 0.85rem 0.85rem !important;
+        min-height: 52px !important;
+        border-radius: 0.75rem !important;
+        gap: 0.5rem !important;
+      }
+
+      .step-card>div:first-child {
+        width: 1.8rem !important;
+        height: 1.8rem !important;
+        min-width: 1.8rem !important;
+        margin-right: 0.7rem !important;
+        font-size: 0.9rem !important;
+      }
+
+      .step-card>div:first-child span {
+        font-size: 0.7rem !important;
+      }
+
+      .step-card h3 {
+        font-size: 0.98rem !important;
+      }
+
+      .step-card p {
+        font-size: 0.78rem !important;
+        line-height: 1.38 !important;
+      }
+
+      .hero-bg {
+        padding-top: 3rem;
+        padding-bottom: 1rem;
+      }
+
+      .hero-bg h1 {
+        font-size: 2.5rem;
+      }
+
+      .calculator-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .breadcrumb {
+        display: none;
+      }
+
+      #calculator {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+
+      /* Ultra-compact layout for tax calculator form on mobile with reduced font sizes */
+      #tax-form .text-sm,
+      #tax-form .text-gray-700,
+      #tax-form .text-gray-600 {
+        font-size: 1rem;
+        /* 16px - readable on mobile */
+      }
+
+      #tax-form input[type="number"],
+      #tax-form input[type="text"] {
+        font-size: 1rem;
+        /* 16px - readable input text */
+        padding: 0.5rem 0.75rem;
+        /* compact inner padding on mobile */
+        margin: 0.25rem 0;
+        /* tighter spacing from surroundings */
+      }
+
+      #tax-form .text-2xl {
+        font-size: 1.5rem;
+        /* 24px - readable section headings */
+      }
+
+      #tax-form button {
+        font-size: 1.125rem;
+        /* 18px - readable button text */
+      }
+
+      #calculator .text-xl {
+        font-size: 1rem;
+      }
+
+      #calculator .text-lg {
+        font-size: 0.875rem;
+      }
+
+      #calculator .text-3xl {
+        font-size: 1.5rem;
+      }
+
+      /* Mobile-only layout optimizations */
+      #results-panel {
+        position: static;
+        top: auto;
+      }
+
+      #tax-form button {
+        padding: 0.75rem 1rem;
+        min-height: 2.75rem;
+        /* comfortable touch target */
+      }
+
+      #annualIncome {
+        /* remove unused left icon space on mobile */
+        padding-left: 0.75rem !important;
+      }
+
+      .accordion-btn {
+        padding: 0.5rem 1rem;
+      }
+
+      section.py-16.bg-white .card-hover {
+        min-height: 160px;
+        /* reduce card height to limit scroll */
+      }
+
+      footer {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+
+      /* Reduced font sizes for Tax Calculator heading section on mobile */
+      section.py-4 h1.text-5xl,
+      section.py-4 h1.text-4xl {
+        font-size: 2rem;
+        /* 32px */
+      }
+
+      section.py-4 p.text-xl {
+        font-size: 0.875rem;
+        /* 14px */
+      }
+
+      /* Reduced font sizes for How Our Tax Calculator Works section on mobile */
+      section.py-16.bg-gray-50 h2.text-4xl {
+        font-size: 1.5rem;
+        /* 24px */
+      }
+
+      section.py-16.bg-gray-50 p.text-xl {
+        font-size: 0.75rem;
+        /* 12px */
+      }
+
+      section.py-16.bg-gray-50 .step-card h3.text-lg {
+        font-size: 0.875rem;
+        /* 14px */
+      }
+
+      section.py-16.bg-gray-50 .step-card p.text-sm {
+        font-size: 0.75rem;
+        /* 12px */
+      }
+
+      section.py-16.bg-gray-50 .step-card span.text-2xl {
+        font-size: 1.25rem;
+        /* 20px */
+      }
+
+      /* Elegant mobile step cards */
+      section.py-16.bg-gray-50 .step-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 0.75rem;
+        padding: 0.875rem 1rem;
+        background: linear-gradient(180deg, #ffffff, #fafafa) !important;
+        border: 1px solid #e5e7eb !important;
+        /* gray-200 */
+        border-left: 3px solid rgba(37, 99, 235, 0.35) !important;
+        /* primary accent */
+        border-radius: 0.75rem;
+        /* 12px */
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+        transform: none !important;
+        transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      }
+
+      section.py-16.bg-gray-50 .step-card:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        background: #f9fafb;
+      }
+
+      /* Primary circular number badge */
+      section.py-16.bg-gray-50 .step-card>div:first-child {
+        width: 2.25rem;
+        /* 36px */
+        height: 2.25rem;
+        /* 36px */
+        min-width: 2.25rem;
+        margin: 0 0.5rem 0 0;
+        /* right spacing */
+        background: linear-gradient(135deg, #2563EB, #3B82F6) !important;
+        color: #ffffff;
+        border-radius: 9999px;
+        /* full */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 2px rgba(37, 99, 235, 0.3);
+      }
+
+      section.py-16.bg-gray-50 .step-card>div:first-child span {
+        font-size: 0.875rem;
+        /* 14px */
+        font-weight: 600;
+        color: #ffffff !important;
+      }
+
+      /* Refined heading and description */
+      section.py-16.bg-gray-50 .step-card h3 {
+        margin: 0;
+        font-size: 1.0625rem;
+        /* ~17px */
+        line-height: 1.3;
+        color: #111827;
+        /* gray-900 */
+      }
+
+      section.py-16.bg-gray-50 .step-card p {
+        margin: 0;
+        color: #6b7280;
+        /* gray-500 */
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* Slightly larger gap for breathing room */
+      .step-grid {
+        gap: 0.75rem;
+      }
+
+      /* Reduced font sizes and card dimensions for Related Tax Tools section on mobile */
+      section.py-16.bg-white h2.text-4xl {
+        font-size: 1.5rem;
+        /* 24px */
+      }
+
+      section.py-16.bg-white p.text-xl {
+        font-size: 0.75rem;
+        /* 12px */
+      }
+
+      section.py-16.bg-white .card-hover h3.text-xl {
+        font-size: 0.875rem;
+        /* 14px */
+      }
+
+      section.py-16.bg-white .card-hover p.text-gray-600 {
+        font-size: 0.75rem;
+        /* 12px */
+      }
+
+      section.py-16.bg-white .card-hover .ri-2x {
+        font-size: 1.5rem;
+        /* 24px */
+      }
+
+      section.py-16.bg-white .card-hover {
+        padding: 1rem;
+        /* p-4, was p-6 (24px -> 16px) */
+        min-height: 200px;
+        /* min-h-[200px], was min-h-[280px] */
+      }
+
+      section.py-16.bg-white .grid {
+        gap: 1rem;
+        /* gap-4, was gap-8 (32px -> 16px) */
+      }
+
+      section.py-16.bg-white .card-hover .w-16.h-16 {
+        width: 3rem;
+        /* w-12, was w-16 (64px -> 48px) */
+        height: 3rem;
+        /* h-12, was h-16 (64px -> 48px) */
+        margin-bottom: 0.5rem;
+        /* mb-2, was mb-4 (16px -> 8px) */
+      }
+
+      section.py-16.bg-white .card-hover a {
+        bottom: 1rem;
+        /* bottom-4, was bottom-6 (24px -> 16px) */
+        left: 1rem;
+        /* left-4, was left-6 (24px -> 16px) */
+        font-size: 0.75rem;
+        /* 12px, matching description */
+      }
+
+      #tax-form {
+        padding: 0.75rem;
+        /* add inner padding gap */
+        margin: 0;
+      }
+
+      #tax-form .space-y-6 {
+        gap: 1rem;
+        /* space-y-4 equivalent */
+      }
+
+      #tax-form label {
+        margin-bottom: 0.05rem;
+      }
+
+      #tax-form .grid {
+        gap: 0.5rem;
+        /* increase spacing between grid items */
+      }
+
+      #tax-form input[type="radio"]+span {
+        font-size: 1rem;
+        /* 16px - readable radio labels */
+      }
+
+      #tax-form .py-4 {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        height: 2.25rem;
+      }
+
+      #itemized-section {
+        padding-left: 0.1rem;
+        margin-top: 0.1rem;
+      }
+
+      #itemized-section .space-y-4 {
+        gap: 0.5rem;
+        /* space-y-2 equivalent */
+      }
+
+      #itemized-section label {
+        margin-bottom: 0.05rem;
+      }
+
+      #tax-form .custom-radio {
+        width: 0.875rem !important;
+        height: 0.875rem !important;
+        min-width: 0.875rem !important;
+        min-height: 0.875rem !important;
+        max-width: 0.875rem !important;
+        max-height: 0.875rem !important;
+      }
+
+      #tax-form .custom-radio:checked::after {
+        width: 0.35rem;
+        height: 0.35rem;
+      }
+
+      #tax-form .space-x-3 {
+        gap: 0.25rem;
+      }
+
+      #tax-form>div:first-child {
+        padding-top: 0;
+      }
+
+      #tax-form .shadow-lg {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-bg h1 {
+        font-size: 2rem;
+      }
+
+      section.py-4 h1.text-5xl,
+      section.py-4 h1.text-4xl {
+        font-size: 2rem;
+      }
+
+      section.py-4 p.text-xl {
+        font-size: 0.875rem;
+      }
+
+      .step-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <a href="https://litecalc.com/">
+            <h1 class="text-2xl font-['Pacifico']" style="color:#2563EB">LiteCalc</h1>
+          </a>
+        </div>
+        <div class="flex items-center space-x-8">
+          <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium text-sm md:text-base">All Tools</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+    <!-- Calculator Heading Section -->
+  <section class="py-4 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl font-bold text-gray-900 mb-4 font-['Poppins']"
+        style="display:block;color:#222;font-size:2.2rem;font-weight:bold;margin:5rem auto 1rem;max-width:100%;width:100%;text-align:center;">
+        Tax Calculator</h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        Calculate your income tax, deductions, and potential refunds with our comprehensive tax calculator. Get accurate
+        results based on current tax brackets and rates.
+      </p>
+    </div>
+  </section>
+  <!-- Calculator Section -->
+  <section id="calculator" class="py-6 bg-white">
+    <!--! was 8 before -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="calculator-grid grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Calculator Form -->
+        <div class="lg:col-span-2">
+          <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Tax Information</h2>
+            <form id="tax-form" class="space-y-2">
+              <!--! needs to be 2 was 4 -->
+              <!-- Tax Year (Radio buttons) -->
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tax Year</label>
+                <div class="grid grid-cols-3 gap-4">
+                  <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="radio" name="taxYear" value="2025" class="custom-radio" checked>
+                    <span class="text-gray-700">2025 (Current)</span>
+                  </label>
+                  <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="radio" name="taxYear" value="2024" class="custom-radio">
+                    <span class="text-gray-700">2024</span>
+                  </label>
+                  <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="radio" name="taxYear" value="2023" class="custom-radio">
+                    <span class="text-gray-700">2023</span>
+                  </label>
+                </div>
+              </div>
+              <!-- Filing Status -->
+              <div>
+                <label for="filingStatus" class="block text-sm font-medium text-gray-700 mb-2">Filing Status</label>
+                <select id="filingStatus" name="filingStatus"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm">
+                  <option value="single" selected>Single</option>
+                  <option value="marriedJoint">Married Filing Jointly</option>
+                  <option value="marriedSeparate">Married Filing Separately</option>
+                  <option value="headOfHousehold">Head of Household</option>
+                </select>
+              </div>
+              <!-- Annual Income -->
+              <div>
+                <label for="annualIncome" class="block text-sm font-medium text-gray-700 mb-2">Annual Gross
+                  Income</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <!-- <span class="text-gray-500 text-sm">$</span> -->
+                  </div>
+                  <input type="number" id="annualIncome"
+                    class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm"
+                    placeholder="$75,000" min="0">
+                </div>
+              </div>
+              <!-- Deductions -->
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-4">Deductions</label>
+                <div class="space-y-1">
+                  <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="radio" name="deductionType" value="standard" class="custom-radio" checked>
+                    <span class="text-gray-700">Standard Deduction</span>
+                  </label>
+                  <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="radio" name="deductionType" value="itemized" class="custom-radio">
+                    <span class="text-gray-700">Itemized Deductions</span>
+                  </label>
+                </div>
+                <div id="itemized-section" class="hidden mt-4 space-y-2 pl-6 border-l-2 border-gray-200">
+                  <div>
+                    <label for="mortgageInterest" class="block text-sm font-medium text-gray-600 mb-1">Mortgage
+                      Interest</label>
+                    <div class="relative">
+                      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="text-gray-500 text-sm">$</span>
+                      </div>
+                      <input type="number" id="mortgageInterest"
+                        class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm"
+                        placeholder="0" min="0">
+                    </div>
+                  </div>
+                  <div>
+                    <label for="stateLocalTax" class="block text-sm font-medium text-gray-600 mb-1">State & Local
+                      Taxes</label>
+                    <div class="relative">
+                      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="text-gray-500 text-sm">$</span>
+                      </div>
+                      <input type="number" id="stateLocalTax"
+                        class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm"
+                        placeholder="0" min="0">
+                    </div>
+                  </div>
+                  <div>
+                    <label for="charitableDonations" class="block text-sm font-medium text-gray-600 mb-1">Charitable
+                      Donations</label>
+                    <div class="relative">
+                      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="text-gray-500 text-sm">$</span>
+                      </div>
+                      <input type="number" id="charitableDonations"
+                        class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm"
+                        placeholder="0" min="0">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Additional Information -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="dependents" class="block text-sm font-medium text-gray-700 mb-2">Number of
+                    Dependents</label>
+                  <input type="number" id="dependents"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm"
+                    placeholder="0" min="0" max="20">
+                </div>
+                <div>
+                  <label for="age" class="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                  <input type="number" id="age"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm"
+                    placeholder="35" min="18" max="100">
+                </div>
+              </div>
+              <br />
+              <button type="submit" class="w-full block text-white font-bold py-2 rounded-lg text-sm shadow-lg"
+                style="background:#2563EB;">Calculate My Tax</button>
+            </form>
+          </div>
+        </div>
+        <!-- Results Panel -->
+        <div class="lg:col-span-1">
+          <div id="results-panel" class="bg-white rounded-xl shadow-lg border border-gray-200 p-6 sticky top-24">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">Tax Calculation Results</h3>
+            <div id="results-content" class="space-y-4">
+              <div class="text-center py-8 text-gray-500">
+                <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mx-auto mb-4">
+                  <i class="ri-calculator-line ri-2x text-gray-400"></i>
+                </div>
+                <p>Enter your tax information to see results</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- How It Works Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4 font-['Poppins']">How Our Tax Calculator Works</h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Follow these simple steps to calculate your taxes accurately
+          and efficiently.</p>
+      </div>
+      <div class="step-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="step-card rounded-xl p-6 text-center shadow-sm">
+          <div class="w-16 h-16 flex items-center justify-center bg-blue-100 rounded-full mx-auto mb-4">
+            <span class="text-2xl font-bold text-primary">1</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-3">Enter Income Details</h3>
+          <p class="text-gray-600 text-sm">Input your annual gross income, filing status, and tax year information.</p>
+        </div>
+        <div class="step-card rounded-xl p-6 text-center shadow-sm">
+          <div class="w-16 h-16 flex items-center justify-center bg-green-100 rounded-full mx-auto mb-4">
+            <span class="text-2xl font-bold text-green-600">2</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-3">Choose Deductions</h3>
+          <p class="text-gray-600 text-sm">Select standard or itemized deductions based on your financial situation.</p>
+        </div>
+        <div class="step-card rounded-xl p-6 text-center shadow-sm">
+          <div class="w-16 h-16 flex items-center justify-center bg-purple-100 rounded-full mx-auto mb-4">
+            <span class="text-2xl font-bold text-purple-600">3</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-3">Add Personal Info</h3>
+          <p class="text-gray-600 text-sm">Include dependents, age, and other relevant personal information.</p>
+        </div>
+        <div class="step-card rounded-xl p-6 text-center shadow-sm">
+          <div class="w-16 h-16 flex items-center justify-center bg-orange-100 rounded-full mx-auto mb-4">
+            <span class="text-2xl font-bold text-orange-600">4</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-3">Get Results</h3>
+          <p class="text-gray-600 text-sm">Receive detailed tax calculations with breakdown and recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Additional Tools Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4 font-['Poppins']">Related Tax Tools</h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Explore our comprehensive suite of tax and financial
+          calculators.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <a href="https://litecalc.com/sales-tax-calculator" target="_blank" style="text-decoration:none"
+          class="card-hover block bg-gradient-to-br from-emerald-50 to-white rounded-xl p-6 shadow-sm border border-emerald-100 relative min-h-[280px] cursor-pointer">
+          <div class="w-16 h-16 flex items-center justify-center bg-emerald-100 rounded-xl mb-4">
+            <i class="ri-percent-line ri-2x text-emerald-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Sales Tax Calculator</h3>
+          <p class="text-gray-600 leading-relaxed">Calculate sales tax instantly for any purchase amount across
+            different tax rates and jurisdictions.</p>
+        </a>
+        <a href="https://litecalc.com/salary-converter-calculator" target="_blank" style="text-decoration:none"
+          class="card-hover block bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 shadow-sm border border-blue-100 relative min-h-[280px] cursor-pointer">
+          <div class="w-16 h-16 flex items-center justify-center bg-blue-100 rounded-xl mb-4">
+            <i class="ri-money-dollar-circle-line ri-2x text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Salary Calculator</h3>
+          <p class="text-gray-600 leading-relaxed">Convert hourly, weekly, monthly, and annual salary with detailed
+            breakdown of earnings.</p>
+        </a>
+        <a href="https://litecalc.com/discount-calculator" target="_blank" style="text-decoration:none"
+          class="card-hover block bg-gradient-to-br from-purple-50 to-white rounded-xl p-6 shadow-sm border border-purple-100 relative min-h-[280px] cursor-pointer">
+          <div class="w-16 h-16 flex items-center justify-center bg-purple-100 rounded-xl mb-4">
+            <i class="ri-price-tag-3-line ri-2x text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Discount Calculator</h3>
+          <p class="text-gray-600 leading-relaxed">Calculate discounted prices and savings with percentage or
+            amount-based reductions.</p>
+        </a>
+        <a href="https://litecalc.com/currency-calculator" target="_blank" style="text-decoration:none"
+          class="card-hover block bg-gradient-to-br from-amber-50 to-white rounded-xl p-6 shadow-sm border border-amber-100 relative min-h-[280px] cursor-pointer">
+          <div class="w-16 h-16 flex items-center justify-center bg-amber-100 rounded-xl mb-4">
+            <i class="ri-exchange-dollar-line ri-2x text-amber-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Currency Calculator</h3>
+          <p class="text-gray-600 leading-relaxed">Convert between different currencies with real-time exchange rates
+            and historical data.</p>
+        </a>
+        <a href="https://litecalc.com/interest-calculator" target="_blank" style="text-decoration:none"
+          class="card-hover block bg-gradient-to-br from-rose-50 to-white rounded-xl p-6 shadow-sm border border-rose-100 relative min-h-[280px] cursor-pointer">
+          <div class="w-16 h-16 flex items-center justify-center bg-rose-100 rounded-xl mb-4">
+            <i class="ri-bank-line ri-2x text-rose-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Interest Calculator</h3>
+          <p class="text-gray-600 leading-relaxed">Calculate simple and compound interest with customizable rates and
+            time periods.</p>
+        </a>
+        <a href="https://litecalc.com/finance-calculator" target="_blank" style="text-decoration:none"
+          class="card-hover block bg-gradient-to-br from-teal-50 to-white rounded-xl p-6 shadow-sm border border-teal-100 relative min-h-[280px] cursor-pointer">
+          <div class="w-16 h-16 flex items-center justify-center bg-teal-100 rounded-xl mb-4">
+            <i class="ri-funds-line ri-2x text-teal-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Finance Calculator</h3>
+          <p class="text-gray-600 leading-relaxed">Comprehensive financial calculations for loans, investments, and
+            retirement planning.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- Understanding the Tools Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6 font-['Poppins']">Understanding Tax Calculations</h2>
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-3">How Tax Brackets Work</h3>
+              <p class="text-gray-600 leading-relaxed mb-4">The U.S. uses a progressive tax system with multiple tax
+                brackets. Your income is taxed at different rates as it moves through each bracket, not at a single rate
+                for your entire income.</p>
+              <div class="bg-white p-4 rounded-lg border border-gray-200">
+                <h4 class="font-medium text-gray-900 mb-2">2024 Tax Brackets (Single Filers)</h4>
+                <div class="text-sm text-gray-600 space-y-1">
+                  <div>10%: $0 - $11,000</div>
+                  <div>12%: $11,001 - $44,725</div>
+                  <div>22%: $44,726 - $95,375</div>
+                  <div>24%: $95,376 - $182,050</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-3">Standard vs. Itemized Deductions</h3>
+              <p class="text-gray-600 leading-relaxed">You can choose between the standard deduction (a fixed amount) or
+                itemizing specific deductions like mortgage interest, charitable donations, and state/local taxes.
+                Choose whichever gives you the larger deduction.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6 font-['Poppins']">Key Tax Terms</h2>
+          <div class="space-y-4">
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h4 class="font-semibold text-gray-900 mb-2">Adjusted Gross Income (AGI)</h4>
+              <p class="text-gray-600 text-sm">Your total income minus specific deductions like retirement contributions
+                and student loan interest.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h4 class="font-semibold text-gray-900 mb-2">Taxable Income</h4>
+              <p class="text-gray-600 text-sm">Your AGI minus either the standard deduction or itemized deductions.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h4 class="font-semibold text-gray-900 mb-2">Tax Credits vs. Deductions</h4>
+              <p class="text-gray-600 text-sm">Credits reduce your tax liability dollar-for-dollar, while deductions
+                reduce your taxable income.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h4 class="font-semibold text-gray-900 mb-2">Effective Tax Rate</h4>
+              <p class="text-gray-600 text-sm">The percentage of your total income that goes to taxes, calculated as
+                total tax ÷ total income.</p>
+            </div>
+          </div>
+          <div class="mt-8 p-6 bg-yellow-50 border border-yellow-200 rounded-lg">
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-information-line text-yellow-600"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-yellow-800 mb-2">Important Disclaimer</h4>
+                <p class="text-yellow-700 text-sm">This calculator provides estimates for informational purposes only.
+                  Tax laws are complex and change frequently. For accurate tax planning and filing, consult a qualified
+                  tax professional or use official IRS resources.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FAQ Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4 font-['Poppins']">Frequently Asked Questions</h2>
+        <p class="text-xl text-gray-600">Get answers to common questions about tax calculations and our calculator.</p>
+      </div>
+      <div class="space-y-4">
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">How accurate is this tax calculator?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Our tax calculator uses current IRS tax brackets and standard deduction amounts to
+              provide accurate estimates. However, it's designed for basic tax situations and may not account for all
+              possible deductions, credits, or complex tax scenarios. For comprehensive tax planning, consult a tax
+              professional.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">What's the difference between federal and state taxes?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Federal taxes are paid to the IRS and are the same nationwide, while state taxes
+              vary by state. Some states have no income tax, while others have rates ranging from 1% to over 13%. Our
+              calculator focuses on federal taxes, but you should also consider your state's tax requirements.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">Should I take the standard deduction or itemize?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">You should choose whichever option gives you the larger deduction. For 2024, the
+              standard deduction is $14,600 for single filers and $29,200 for married filing jointly. Itemize if your
+              total deductions (mortgage interest, state/local taxes, charitable donations, etc.) exceed these amounts.
+            </p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">How do tax brackets work?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Tax brackets are progressive, meaning you pay different rates on different portions
+              of your income. For example, if you're single and earn $50,000, you pay 10% on the first $11,000, then 12%
+              on the amount from $11,001 to $44,725, and 22% on the remaining amount up to $50,000.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-4 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">What income should I include in my calculation?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Include all taxable income: wages, salaries, tips, interest, dividends, capital
+              gains, rental income, and business income. Don't include non-taxable income like municipal bond interest,
+              life insurance proceeds, or gifts received.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">How do dependents affect my taxes?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Dependents can qualify you for the Child Tax Credit (up to $2,000 per qualifying
+              child) and other credits like the Child and Dependent Care Credit. They may also allow you to file as Head
+              of Household, which has more favorable tax brackets than Single filing status.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">When should I use this calculator?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Use our calculator for tax planning throughout the year, estimating quarterly
+              payments if you're self-employed, or getting a rough idea of your tax liability before filing. It's also
+              helpful when considering major financial decisions that could affect your taxes.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">Are the tax rates current?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Yes, our calculator is updated annually with the latest IRS tax brackets, standard
+              deduction amounts, and other relevant tax information. We update our system as soon as the IRS releases
+              new tax year information, typically in late fall for the following tax year.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">Can I save or print my results?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Yes, once you calculate your taxes, you'll see options to save your results as a
+              PDF or print them directly. This is useful for record-keeping or sharing with your tax professional. We
+              don't store your personal information on our servers.</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg">
+          <button
+            class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">What if I have multiple income sources?</span>
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-add-line accordion-icon transition-transform"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-6 pb-4">
+            <p class="text-gray-600">Simply add up all your taxable income sources to get your total annual gross
+              income. This includes W-2 wages, 1099 income, business profits, rental income, and investment gains. Our
+              calculator will handle the combined total according to current tax brackets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Footer Links -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <!-- Calculator Categories -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Calculator Categories</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Financial Calculators</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Health & Fitness</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Math & Science</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Unit Converters</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Date & Time</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Business Tools</a></li>
+          </ul>
+        </div>
+        <!-- Company -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Company</h4>
+          <ul class="space-y-2">
+            <li><a href="https://litecalc.com/about" class="text-gray-300 hover:text-white transition-colors">About
+                Us</a></li>
+            <li><a href="https://litecalc.com/contact" class="text-gray-300 hover:text-white transition-colors">Contact
+                Us</a></li>
+          </ul>
+        </div>
+        <!-- Legal -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="https://litecalc.com/terms" data-readdy="true"
+                class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="https://litecalc.com/privacy" data-readdy="true"
+                class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="https://litecalc.com/disclaimer"
+                class="text-gray-300 hover:text-white transition-colors">Disclaimer</a></li>
+          </ul>
+        </div>
+        <!-- Social Media -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+          <div class="flex space-x-4 mb-4">
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors">
+              <i class="ri-facebook-fill"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors">
+              <i class="ri-twitter-fill"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors">
+              <i class="ri-linkedin-fill"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors">
+              <i class="ri-instagram-fill"></i>
+            </a>
+          </div>
+          <p class="text-gray-300 text-sm">Join our community for tips, updates, and new calculator releases.</p>
+        </div>
+      </div>
+      <!-- Copyright -->
+      <div class="border-t border-gray-800 pt-8 text-center">
+        <p class="text-gray-300">© 2025 LiteCalc.com. All rights reserved. | Made with ❤️ for better calculations</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Back to Top Button -->
+  <button id="back-to-top"
+    class="back-to-top w-12 h-12 bg-primary text-white rounded-full shadow-lg hover:bg-blue-700 transition-all flex items-center justify-center">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+  <script id="deduction-toggle">
+    document.addEventListener('DOMContentLoaded', function () {
+      const deductionRadios = document.querySelectorAll('input[name="deductionType"]');
+      const itemizedSection = document.getElementById('itemized-section');
+      deductionRadios.forEach(radio => {
+        radio.addEventListener('change', function () {
+          if (this.value === 'itemized') {
+            itemizedSection.classList.remove('hidden');
+          } else {
+            itemizedSection.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+  <script id="tax-calculator">
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('tax-form');
+      const resultsContent = document.getElementById('results-content');
+      const filingStatusSelect = document.querySelector('select[name="filingStatus"]');
+      if (filingStatusSelect) {
+        filingStatusSelect.addEventListener('change', function () {
+          const annualIncome = parseFloat(document.getElementById('annualIncome').value) || 0;
+          if (annualIncome > 0) {
+            form.dispatchEvent(new Event('submit'));
+          }
+        });
+      }
+      const taxBrackets = {
+        '2025': {
+          single: [
+            { min: 0, max: 11600, rate: 0.10 },
+            { min: 11600, max: 47150, rate: 0.12 },
+            { min: 47150, max: 100525, rate: 0.22 },
+            { min: 100525, max: 191950, rate: 0.24 },
+            { min: 191950, max: 243725, rate: 0.32 },
+            { min: 243725, max: 609350, rate: 0.35 },
+            { min: 609350, max: Infinity, rate: 0.37 }
+          ],
+          marriedJoint: [
+            { min: 0, max: 23200, rate: 0.10 },
+            { min: 23200, max: 94300, rate: 0.12 },
+            { min: 94300, max: 201050, rate: 0.22 },
+            { min: 201050, max: 383900, rate: 0.24 },
+            { min: 383900, max: 487450, rate: 0.32 },
+            { min: 487450, max: 731200, rate: 0.35 },
+            { min: 731200, max: Infinity, rate: 0.37 }
+          ],
+          marriedSeparate: [
+            { min: 0, max: 11600, rate: 0.10 },
+            { min: 11600, max: 47150, rate: 0.12 },
+            { min: 47150, max: 100525, rate: 0.22 },
+            { min: 100525, max: 191950, rate: 0.24 },
+            { min: 191950, max: 243725, rate: 0.32 },
+            { min: 243725, max: 365600, rate: 0.35 },
+            { min: 365600, max: Infinity, rate: 0.37 }
+          ],
+          headOfHousehold: [
+            { min: 0, max: 16550, rate: 0.10 },
+            { min: 16550, max: 63100, rate: 0.12 },
+            { min: 63100, max: 95350, rate: 0.22 },
+            { min: 95350, max: 182100, rate: 0.24 },
+            { min: 182100, max: 231250, rate: 0.32 },
+            { min: 231250, max: 578100, rate: 0.35 },
+            { min: 578100, max: Infinity, rate: 0.37 }
+          ]
+        },
+        '2024': {
+          single: [
+            { min: 0, max: 11000, rate: 0.10 },
+            { min: 11000, max: 44725, rate: 0.12 },
+            { min: 44725, max: 95375, rate: 0.22 },
+            { min: 95375, max: 182100, rate: 0.24 },
+            { min: 182100, max: 231250, rate: 0.32 },
+            { min: 231250, max: 578125, rate: 0.35 },
+            { min: 578125, max: Infinity, rate: 0.37 }
+          ],
+          marriedJoint: [
+            { min: 0, max: 22000, rate: 0.10 },
+            { min: 22000, max: 89450, rate: 0.12 },
+            { min: 89450, max: 190750, rate: 0.22 },
+            { min: 190750, max: 364200, rate: 0.24 },
+            { min: 364200, max: 462500, rate: 0.32 },
+            { min: 462500, max: 693750, rate: 0.35 },
+            { min: 693750, max: Infinity, rate: 0.37 }
+          ],
+          marriedSeparate: [
+            { min: 0, max: 11000, rate: 0.10 },
+            { min: 11000, max: 44725, rate: 0.12 },
+            { min: 44725, max: 95375, rate: 0.22 },
+            { min: 95375, max: 182100, rate: 0.24 },
+            { min: 182100, max: 231250, rate: 0.32 },
+            { min: 231250, max: 346875, rate: 0.35 },
+            { min: 346875, max: Infinity, rate: 0.37 }
+          ],
+          headOfHousehold: [
+            { min: 0, max: 15700, rate: 0.10 },
+            { min: 15700, max: 59850, rate: 0.12 },
+            { min: 59850, max: 95350, rate: 0.22 },
+            { min: 95350, max: 182100, rate: 0.24 },
+            { min: 182100, max: 231250, rate: 0.32 },
+            { min: 231250, max: 578100, rate: 0.35 },
+            { min: 578100, max: Infinity, rate: 0.37 }
+          ]
+        },
+        '2023': {
+          single: [
+            { min: 0, max: 10275, rate: 0.10 },
+            { min: 10275, max: 41775, rate: 0.12 },
+            { min: 41775, max: 89075, rate: 0.22 },
+            { min: 89075, max: 170050, rate: 0.24 },
+            { min: 170050, max: 215950, rate: 0.32 },
+            { min: 215950, max: 539900, rate: 0.35 },
+            { min: 539900, max: Infinity, rate: 0.37 }
+          ],
+          marriedJoint: [
+            { min: 0, max: 20550, rate: 0.10 },
+            { min: 20550, max: 83550, rate: 0.12 },
+            { min: 83550, max: 178150, rate: 0.22 },
+            { min: 178150, max: 340100, rate: 0.24 },
+            { min: 340100, max: 431900, rate: 0.32 },
+            { min: 431900, max: 647850, rate: 0.35 },
+            { min: 647850, max: Infinity, rate: 0.37 }
+          ],
+          marriedSeparate: [
+            { min: 0, max: 10275, rate: 0.10 },
+            { min: 10275, max: 41775, rate: 0.12 },
+            { min: 41775, max: 89075, rate: 0.22 },
+            { min: 89075, max: 170050, rate: 0.24 },
+            { min: 170050, max: 215950, rate: 0.32 },
+            { min: 215950, max: 323925, rate: 0.35 },
+            { min: 323925, max: Infinity, rate: 0.37 }
+          ],
+          headOfHousehold: [
+            { min: 0, max: 14650, rate: 0.10 },
+            { min: 14650, max: 55900, rate: 0.12 },
+            { min: 55900, max: 89050, rate: 0.22 },
+            { min: 89050, max: 170050, rate: 0.24 },
+            { min: 170050, max: 215950, rate: 0.32 },
+            { min: 215950, max: 539900, rate: 0.35 },
+            { min: 539900, max: Infinity, rate: 0.37 }
+          ]
+        }
+      };
+      const standardDeductions = {
+        '2025': {
+          single: 15400,
+          marriedJoint: 30800,
+          marriedSeparate: 15400,
+          headOfHousehold: 23100
+        },
+        '2024': {
+          single: 14600,
+          marriedJoint: 29200,
+          marriedSeparate: 14600,
+          headOfHousehold: 21900
+        },
+        '2023': {
+          single: 13850,
+          marriedJoint: 27700,
+          marriedSeparate: 13850,
+          headOfHousehold: 20800
+        }
+      };
+      function calculateTax(income, filingStatus, taxYear) {
+        const brackets = taxBrackets[taxYear][filingStatus] || taxBrackets[taxYear].single;
+        let tax = 0;
+        let previousMin = 0;
+        for (const bracket of brackets) {
+          if (income > bracket.min) {
+            const taxableInThisBracket = Math.min(income, bracket.max) - bracket.min;
+            tax += taxableInThisBracket * bracket.rate;
+            previousMin = bracket.min;
+          }
+          if (income <= bracket.max) break;
+        }
+        let additionalTaxCredits = 0;
+        if (filingStatus === 'headOfHousehold') {
+          additionalTaxCredits = Math.min(500, tax * 0.02);
+        }
+        return Math.max(0, tax - additionalTaxCredits);
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const taxYear = formData.get('taxYear');
+        const annualIncome = parseFloat(document.getElementById('annualIncome').value) || 0;
+        const filingStatus = formData.get('filingStatus');
+        const deductionType = formData.get('deductionType');
+        const dependents = parseInt(document.getElementById('dependents').value) || 0;
+        const age = parseInt(document.getElementById('age').value) || 0;
+        if (!annualIncome) {
+          resultsContent.innerHTML = `
+  <div class="p-4 bg-red-50 text-red-700 rounded-lg mb-4">
+  Please enter your annual income to calculate taxes.
+  </div>
+  `;
+          return;
+        }
+        if (age < 18) {
+          resultsContent.innerHTML = `
+  <div class="p-4 bg-red-50 text-red-700 rounded-lg mb-4">
+  Please enter a valid age (18 or older).
+  </div>
+  `;
+          return;
+        }
+        let totalDeductions = 0;
+        if (deductionType === 'standard') {
+          totalDeductions = standardDeductions[taxYear][filingStatus] || standardDeductions[taxYear].single;
+        } else {
+          const mortgageInterest = parseFloat(document.getElementById('mortgageInterest').value) || 0;
+          const stateLocalTax = parseFloat(document.getElementById('stateLocalTax').value) || 0;
+          const charitableDonations = parseFloat(document.getElementById('charitableDonations').value) || 0;
+          totalDeductions = mortgageInterest + stateLocalTax + charitableDonations;
+        }
+        const taxableIncome = Math.max(0, annualIncome - totalDeductions);
+        const federalTax = calculateTax(taxableIncome, filingStatus, taxYear);
+        const childTaxCredit = Math.min(dependents * 2000, federalTax);
+        const finalTax = Math.max(0, federalTax - childTaxCredit);
+        const effectiveRate = annualIncome > 0 ? (finalTax / annualIncome) * 100 : 0;
+        const marginalRate = getMarginalRate(taxableIncome, filingStatus, taxYear);
+        const afterTaxIncome = annualIncome - finalTax;
+        displayResults({
+          annualIncome,
+          taxableIncome,
+          totalDeductions,
+          federalTax,
+          childTaxCredit,
+          finalTax,
+          effectiveRate,
+          marginalRate,
+          afterTaxIncome,
+          filingStatus
+        });
+      });
+      function getMarginalRate(income, filingStatus, taxYear) {
+        const brackets = taxBrackets[taxYear][filingStatus] || taxBrackets[taxYear].single;
+        for (const bracket of brackets) {
+          if (income > bracket.min && income <= bracket.max) {
+            return bracket.rate * 100;
+          }
+        }
+        return 37;
+      }
+      function displayResults(results) {
+        const filingStatusText = {
+          single: 'Single',
+          marriedJoint: 'Married Filing Jointly',
+          marriedSeparate: 'Married Filing Separately',
+          headOfHousehold: 'Head of Household'
+        };
+        resultsContent.innerHTML = `
+  <div class="tax-result-card p-6 rounded-lg mb-6">
+  <div class="text-center mb-4">
+  <h4 class="text-lg font-semibold text-gray-900 mb-2">Federal Tax Owed</h4>
+  <div class="text-3xl font-bold text-primary">$${results.finalTax.toLocaleString()}</div>
+  <div class="text-sm text-gray-600 mt-2">Filing as ${filingStatusText[results.filingStatus]}</div>
+  </div>
+  </div>
+  <div class="space-y-4">
+  <div class="flex justify-between items-center py-2 border-b border-gray-200">
+  <span class="text-gray-600">Annual Income</span>
+  <span class="font-medium">$${results.annualIncome.toLocaleString()}</span>
+  </div>
+  <div class="flex justify-between items-center py-2 border-b border-gray-200">
+  <span class="text-gray-600">Total Deductions</span>
+  <span class="font-medium">$${results.totalDeductions.toLocaleString()}</span>
+  </div>
+  <div class="flex justify-between items-center py-2 border-b border-gray-200">
+  <span class="text-gray-600">Taxable Income</span>
+  <span class="font-medium">$${results.taxableIncome.toLocaleString()}</span>
+  </div>
+  <div class="flex justify-between items-center py-2 border-b border-gray-200">
+  <span class="text-gray-600">Tax Before Credits</span>
+  <span class="font-medium">$${results.federalTax.toLocaleString()}</span>
+  </div>
+  ${results.childTaxCredit > 0 ? `
+  <div class="flex justify-between items-center py-2 border-b border-gray-200">
+  <span class="text-gray-600">Child Tax Credit</span>
+  <span class="font-medium text-green-600">-$${results.childTaxCredit.toLocaleString()}</span>
+  </div>
+  ` : ''}
+  <div class="flex justify-between items-center py-2 border-b border-gray-200">
+  <span class="text-gray-600">After-Tax Income</span>
+  <span class="font-medium text-green-600">$${results.afterTaxIncome.toLocaleString()}</span>
+  </div>
+  <div class="flex justify-between items-center py-2">
+  <span class="text-gray-600">Effective Tax Rate</span>
+  <span class="font-medium">${results.effectiveRate.toFixed(2)}%</span>
+  </div>
+  <div class="flex justify-between items-center py-2">
+  <span class="text-gray-600">Marginal Tax Rate</span>
+  <span class="font-medium">${results.marginalRate.toFixed(0)}%</span>
+  </div>
+  </div>
+  <div class="mt-6 space-y-2">
+  <button class="w-full bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200 transition-colors font-medium whitespace-nowrap !rounded-button">
+  <i class="ri-download-line mr-2"></i>Save as PDF
+  </button>
+  <button class="w-full bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200 transition-colors font-medium whitespace-nowrap !rounded-button">
+  <i class="ri-printer-line mr-2"></i>Print Results
+  </button>
+  </div>
+  `;
+      }
+    });
+  </script>
+  <script id="accordion-functionality">
+    document.addEventListener('DOMContentLoaded', function () {
+      const accordionBtns = document.querySelectorAll('.accordion-btn');
+      accordionBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const content = this.nextElementSibling;
+          const icon = this.querySelector('.accordion-icon');
+          const isExpanding = !content.classList.contains('active');
+          accordionBtns.forEach(otherBtn => {
+            if (otherBtn !== this) {
+              const otherContent = otherBtn.nextElementSibling;
+              const otherIcon = otherBtn.querySelector('.accordion-icon');
+              otherContent.style.maxHeight = null;
+              otherContent.classList.remove('active');
+              otherIcon.style.transform = 'rotate(0deg)';
+            }
+          });
+          if (isExpanding) {
+            content.style.maxHeight = content.scrollHeight + 'px';
+            content.classList.add('active');
+            icon.style.transform = 'rotate(45deg)';
+            setTimeout(() => {
+              if (content.classList.contains('active')) {
+                content.style.maxHeight = 'none';
+              }
+            }, 300);
+          } else {
+            content.style.maxHeight = content.scrollHeight + 'px';
+            setTimeout(() => {
+              content.style.maxHeight = '0px';
+            }, 10);
+            content.classList.remove('active');
+            icon.style.transform = 'rotate(0deg)';
+          }
+        });
+      });
+    });
+  </script>
+  <script id="back-to-top-functionality">
+    document.addEventListener('DOMContentLoaded', function () {
+      const backToTopBtn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        if (window.pageYOffset > 300) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+      });
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
